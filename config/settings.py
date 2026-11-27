@@ -20,7 +20,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/4.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-hr3ppopl&1$iexc$5*h48ndw+0^cwh1s%2z#&@#)wtv)a4@00='
+SECRET_KEY = 'AUTH_SECRET_KEY = HybkMKpyUXupNKQzXojnntzIh6QPFHc4k0oOLvJfXWJ8ffgFAt2XQOL3ExyBG-lN89M'
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -136,4 +136,10 @@ REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': [
         'rest_framework_simplejwt.authentication.JWTAuthentication',
     ],
+}
+
+
+SIMPLE_JWT = {
+    'SIGNING_KEY': 'ТВОЙ_SHARED_JWT_KEY',
+    'ALGORITHM': 'HS256',
 }
