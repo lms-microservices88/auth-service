@@ -1,42 +1,34 @@
-
 from rest_framework import generics, status
 from rest_framework.response import Response
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.views import APIView
 
-from rest_framework_simplejwt.views import TokenObtainPairView
+from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 from rest_framework_simplejwt.tokens import RefreshToken
 
-from .serializers import RegisterSerializer
+from .serializers import RegisterSerializer, CustomTokenObtainPairSerializer
 
 
-# Регистрация
 class RegisterView(generics.CreateAPIView):
     serializer_class = RegisterSerializer
     permission_classes = [AllowAny]
 
 
-# Вход в аккаунт
 class LoginView(TokenObtainPairView):
     permission_classes = [AllowAny]
-
-
-# Обновление токена
-from rest_framework_simplejwt.views import TokenRefreshView
+    serializer_class = CustomTokenObtainPairSerializer
 
 
 class RefreshTokenView(TokenRefreshView):
     permission_classes = [AllowAny]
 
 
-# Выход из аккаунта
 class LogoutView(APIView):
     permission_classes = [IsAuthenticated]
 
     def post(self, request):
         try:
             refresh_token = request.data.get('refresh')
-
             token = RefreshToken(refresh_token)
             token.blacklist()
 
